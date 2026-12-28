@@ -8,8 +8,9 @@ broadcast footage** — the original scripts were hardcoded to two specific matc
 
 ## Clone and run
 
-Node 20.19+ or 22.12+ (Vite 8). Nothing else — the video, face plates and JSON the
-deck reads are committed, so there is no pipeline to run and no footage to fetch.
+Node 20.19+ or 22.12+ (Vite 8). Nothing else — the JSON the deck reads is
+committed, so there is no pipeline to run. The SoccerNet match clips and face plates are
+not in this repository (see [The footage](#the-footage)), so those panels show without video.
 
 ```bash
 git clone https://github.com/lahpm092/kinesis.git
@@ -22,8 +23,6 @@ npm run dev -- --host 127.0.0.1     # → http://127.0.0.1:5173/pitch.html
 on some machines, and a browser that resolves `localhost` to `127.0.0.1` then fails
 to connect. Binding explicitly sidesteps it; plain `npm run dev` is fine if
 `http://localhost:5173/pitch.html` loads for you.
-
-The clone is ~180 MB — the committed match video and face plates.
 
 To serve it built instead: `npm run build && npm run preview`.
 
@@ -60,6 +59,11 @@ See `web/src/pitch/i18n.js` and the two dictionaries under `web/src/pitch/i18n/`
 SoccerNet v2, 720p / 25 fps, first half (2700 s).
 
 Everything on screen in beats I and III–VII, and the measured column of XV, is computed from that file.
+
+SoccerNet video is released under an NDA for research use, so no SoccerNet frames are
+included here. To rebuild the clips in `web/public/pitch/`, sign the NDA at
+[soccer-net.org/data](https://www.soccer-net.org/data), set `SOCCERNET_PW` to the password you
+receive, and run the pipeline from `pipeline/10_acquire.py`.
 
 ## What it shows
 
